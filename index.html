@@ -235,6 +235,33 @@ input,select,textarea{min-height:44px;line-height:1.35}textarea{min-height:88px}
 .fab{display:block!important;padding:0!important;line-height:0;box-shadow:0 4px 0 var(--shc)!important}
 .fab svg{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}
 .fab:active{transform:translateY(3px)!important;box-shadow:0 1px 0 var(--shc)!important}
+/* ---- slider kustom: isi penuh sampai ujung ---- */
+input[type=range]{-webkit-appearance:none;appearance:none;height:32px;min-height:32px;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none!important;--v:0}
+input[type=range]::-webkit-slider-runnable-track{box-sizing:border-box;height:14px;border-radius:99px;border:2px solid var(--bd);background:linear-gradient(var(--a),var(--a)) 0 0/calc(14px + (100% - 28px)*var(--v)) 100% no-repeat,var(--card)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:var(--card);border:3px solid var(--bd);box-shadow:2px 2px 0 var(--shc)}
+.adj input[type=range]::-webkit-slider-runnable-track{border-color:#fff4;background:linear-gradient(var(--a),var(--a)) 0 0/calc(14px + (100% - 28px)*var(--v)) 100% no-repeat,#ffffff22}
+.adj input[type=range]::-webkit-slider-thumb{background:#fff;border-color:#2b2118;box-shadow:0 2px 6px #0007}
+/* ---- intro: stiker ikut memudar saat tirai terbuka ---- */
+#intro.out .ibg{opacity:0;transition:opacity .2s}
+/* ---- ui scanner baru ---- */
+.sb{white-space:nowrap;flex:0 0 auto}.sb svg{vertical-align:-4px}
+.sb.ib{width:44px;height:44px;padding:0;min-width:0;display:grid;place-items:center;border-radius:50%}
+.scTop span{font:700 17px Fredoka,ui-rounded,system-ui,sans-serif;flex:1;text-align:center}
+.pgc{display:inline-block!important;flex:none!important;background:#ffffff26;border-radius:99px;padding:2px 10px;font:800 12px Nunito,system-ui,sans-serif;margin-left:8px;vertical-align:2px}
+#scn #cw{background:radial-gradient(#ffffff14 1.5px,transparent 1.5px) 0 0/22px 22px}
+#cwi.pg canvas{border-radius:8px;box-shadow:0 14px 36px -8px #000c,0 0 0 1px #ffffff26}
+.pp{animation:ppop .28s ease-out}@keyframes ppop{from{opacity:.45;transform:scale(.97)}}
+.fsw{position:relative;z-index:3}
+.fs{display:flex;gap:10px;padding:12px 16px;overflow-x:auto;scrollbar-width:none;background:#000b}.fs::-webkit-scrollbar{display:none}
+.fc{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fffd;font:800 12px Fredoka,ui-rounded,system-ui,sans-serif;padding:0;cursor:pointer;min-height:0}
+.fc img{width:72px;height:96px;object-fit:cover;border-radius:10px;border:2px solid #ffffff33;background:#fff;display:block;transition:transform .2s,border-color .2s}
+.fc.on img{border-color:var(--a);transform:translateY(-3px);box-shadow:0 0 0 2px var(--a)}.fc.on{color:var(--a)}
+.fc i{width:72px;height:96px;display:grid;place-items:center;border-radius:10px;border:2px dashed #ffffff55;font-style:normal;color:#fff}.fc.on i{border-color:var(--a);border-style:solid;color:var(--a)}
+.adj{display:block;position:absolute;left:0;right:0;bottom:100%;background:#000e;border-radius:22px 22px 0 0;padding:14px 18px 10px;opacity:0;transform:translateY(12px);pointer-events:none;transition:transform .25s cubic-bezier(.2,.9,.3,1),opacity .2s;z-index:4}
+.adj.on{opacity:1;transform:none;pointer-events:auto}
+.ar{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-top:4px}.ar b{color:var(--a)}
+.row2>.btn{white-space:nowrap;text-overflow:ellipsis}
+.g3.st{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g3.st .wal{padding:10px 12px}.g3.st .mu{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -279,7 +306,7 @@ const fld=(id,l,type='text',ph='')=>`<label class="f"><span>${l}</span><input id
 const chips=(g,list,def)=>{CV[g]=def;return `<div class="chips" data-g="${g}">${list.map(([v,l])=>`<button class="chip ${v===def?'on':''}" data-a="chip" data-g="${g}" data-v="${v}">${l}</button>`).join('')}</div>`};
 const todayIdx=()=>(new Date().getDay()+6)%7;
 
-function openSheet(title,html,label,fn){onSave=fn;$('#sh').innerHTML=`<div class="grab"></div><div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0;font-size:21px">${title}</h2><button class="x" data-a="close">✕</button></div>${html}${label?`<button class="btn" style="width:100%;margin-top:6px" data-a="sv">${label}</button>`:''}`;clearTimeout(CLT);$('#ov').classList.remove('cl');$('#ov').classList.add('on')}
+function openSheet(title,html,label,fn){onSave=fn;$('#sh').innerHTML=`<div class="grab"></div><div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0;font-size:21px">${title}</h2><button class="x" data-a="close">✕</button></div>${html}${label?`<button class="btn" style="width:100%;margin-top:6px" data-a="sv">${label}</button>`:''}`;clearTimeout(CLT);$('#ov').classList.remove('cl');$('#ov').classList.add('on');fixR()}
 let CLT=0;const closeSheet=()=>{const o=$('#ov');onSave=null;if(typeof VR!=='undefined'&&VR.on)voiceEnd(false);if(!o.classList.contains('on'))return;o.classList.add('cl');clearTimeout(CLT);CLT=setTimeout(()=>o.classList.remove('on','cl'),190)};
 
 function vHome(){
@@ -336,7 +363,7 @@ async function render(an){plSweep();
   $('#app').innerHTML=`<div class="top"><div class="mas">${masSVG(46)}</div><div><h1>${ttl}</h1><small>${tm}</small></div><button class="gear" data-a="chat" aria-label="Ngobrol">${ic('chat',20)}</button><button class="gear" data-a="set" aria-label="Pengaturan">${ic('gear',20)}</button></div>`+{home:vHome,uang:vUang,kuliah:vKuliah,harian:vHarian,dapur:vDapur,berkas:vBerkas}[tab]();
   paintNav();
   $('#fabw').innerHTML=FABS[tab]&&!(tab==='harian'&&hsub==='fokus')&&!(tab==='uang'&&usub==='laporan')?`<button class="btn fab" data-a="fab" aria-label="${FABS[tab]}">${ic('plus',26)}</button>`:'';
-  if(an)anim();
+  fixR();if(an)anim();
 }
 
 function fab(){
@@ -411,7 +438,7 @@ const rot90=c=>{const o=cnv(c.height,c.width),x=o.getContext('2d');x.translate(o
 const tb=(l,m,r)=>`<div class="scTop">${l}<span>${m}</span>${r}</div>`;
 const closeScn=()=>{stopCam();sct().className='';sct().innerHTML=''};
 async function scCam(){stopCam();const s=sct();s.className='on';
-  s.innerHTML=tb('<button class="sb" data-a="zx">✕</button>',SC.pages.length+' halaman',`<button class="sb" data-a="zd" ${SC.pages.length?'':'disabled'}>Selesai ✓</button>`)+`<video id="vid" playsinline autoplay muted></video><div class="gd"></div><div class="ghint">Kertas di meja gelap, cahaya merata · 📱 = kamera HP (kualitas terbaik)</div><div class="scBot"><label class="sb">🖼️<input id="sgal" type="file" accept="image/*" multiple hidden></label><button class="shut" data-a="zshut" aria-label="Ambil foto"></button><label class="sb">📱<input id="sgal2" type="file" accept="image/*" capture="environment" hidden></label></div>`;
+  s.innerHTML=tb('<button class="sb ib" data-a="zx" aria-label="Tutup">✕</button>',SC.pages.length+' halaman',`<button class="sb" data-a="zd" ${SC.pages.length?'':'disabled'}>Selesai ✓</button>`)+`<video id="vid" playsinline autoplay muted></video><div class="gd"></div><div class="ghint">Kertas di meja gelap, cahaya merata · 📱 = kamera HP (kualitas terbaik)</div><div class="scBot"><label class="sb">🖼️<input id="sgal" type="file" accept="image/*" multiple hidden></label><button class="shut" data-a="zshut" aria-label="Ambil foto"></button><label class="sb">📱<input id="sgal2" type="file" accept="image/*" capture="environment" hidden></label></div>`;
   try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:3840},height:{ideal:2160}},audio:false}),v=$('#vid');if(!v||!sct().classList.contains('on')){st.getTracks().forEach(t=>t.stop());return}SC.stream=st;v.srcObject=st;try{st.getVideoTracks()[0].applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}}catch(e){toast('Kamera belum diizinkan. Pakai 🖼️ untuk pilih foto')}}
 async function scNext(){const f=SC.q.shift();if(!f)return scCam();try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,3200/Math.max(b.width,b.height)),c=cnv(b.width*k|0,b.height*k|0);c.getContext('2d').drawImage(b,0,0,c.width,c.height);stopCam();scSet(c)}catch(e){toast('Gambar gagal dibaca');scNext()}}
 async function shut(){const v=$('#vid');if(!v||!v.videoWidth)return toast('Kamera belum siap');let bmp=null;
@@ -421,17 +448,21 @@ const dscale=(c,m)=>{const k=Math.min(1,m/Math.max(c.width,c.height));if(k>=1)re
 function scSet(c){SC.full=c;SC.img=dscale(c,1400);SC.pts=detect(SC.img);scCrop()}
 function fit(c){const cw=$('#cw'),k=Math.min((cw.clientWidth-16)/c.width,(cw.clientHeight-16)/c.height),w=$('#cwi');w.style.width=c.width*k+'px';w.style.height=c.height*k+'px'}
 function scCrop(){const s=sct();s.className='on';
-  s.innerHTML=tb('<button class="sb" data-a="zback">↩</button>','Atur sudut kertas','<button class="sb" data-a="zauto">✨ Auto</button>')+`<div id="cw"><canvas id="lp" class="lp" width="110" height="110"></canvas><div id="cwi"><canvas id="cv"></canvas><svg id="cs" viewBox="0 0 1 1" preserveAspectRatio="none"><polygon fill="#ffd84d33" stroke="#ffd84d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>${[0,1,2,3].map(i=>`<i class="hd" data-i="${i}"></i>`).join('')}</div></div><div class="scBot"><button class="sb" data-a="zrot">⟳ Putar</button><button class="btn" data-a="zgo">Potong ✂️</button></div>`;
+  s.innerHTML=tb(`<button class="sb ib" data-a="zback" aria-label="Kembali">${ic('back',20)}</button>`,'Atur sudut kertas','<button class="sb" data-a="zauto">✨ Auto</button>')+`<div id="cw"><canvas id="lp" class="lp" width="110" height="110"></canvas><div id="cwi"><canvas id="cv"></canvas><svg id="cs" viewBox="0 0 1 1" preserveAspectRatio="none"><polygon fill="#ffd84d33" stroke="#ffd84d" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>${[0,1,2,3].map(i=>`<i class="hd" data-i="${i}"></i>`).join('')}</div></div><div class="scBot"><button class="sb" data-a="zrot">${ic('rot',18)} Putar</button><button class="btn" data-a="zgo">Potong ✂️</button></div>`;
   const cv=$('#cv');cv.width=SC.img.width;cv.height=SC.img.height;cv.getContext('2d').drawImage(SC.img,0,0);fit(SC.img);cropPaint()}
 function loupe(i){const c=$('#lp');if(!c||!SC.full)return;const x=c.getContext('2d'),[px,py]=SC.pts[i],F=SC.full,r=F.width*.045;x.clearRect(0,0,110,110);x.drawImage(F,px*F.width-r,py*F.height-r,2*r,2*r,0,0,110,110);x.strokeStyle='#ffd84d';x.lineWidth=2;x.beginPath();x.moveTo(55,0);x.lineTo(55,110);x.moveTo(0,55);x.lineTo(110,55);x.stroke();c.style.display='block';c.style.left=px<.5?'auto':'8px';c.style.right=px<.5?'8px':'auto'}
 function cropPaint(){SC.pts.forEach(([x,y],i)=>{const h=sct().querySelector(`.hd[data-i="${i}"]`);h.style.left=x*100+'%';h.style.top=y*100+'%'});sct().querySelector('polygon').setAttribute('points',SC.pts.map(p=>p.join(',')).join(' '))}
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.hd');if(h){drag=+h.dataset.i;h.setPointerCapture(e.pointerId);loupe(drag)}});
 document.addEventListener('pointermove',e=>{if(drag<0)return;const r=$('#cwi').getBoundingClientRect(),cl=v=>Math.min(1,Math.max(0,v));SC.pts[drag]=[cl((e.clientX-r.left)/r.width),cl((e.clientY-r.top)/r.height)];cropPaint();loupe(drag)});
 document.addEventListener('pointerup',()=>{drag=-1;const l=$('#lp');if(l)l.style.display='none'});
-function scFilter(){const F=[['asli','Asli'],['warna','Warna'],['bw','Dokumen'],['abu','Abu-abu']],A=SC.adj;
-  sct().innerHTML=tb('<button class="sb" data-a="zrecrop">↩</button>','Pilih filter','<button class="sb" data-a="zrot2">⟳</button>')+`<div id="cw"><div id="cwi"><canvas id="fv"></canvas></div></div><div class="adj" id="adj"><label><span>☀️ Kecerahan</span><input type="range" id="rb" min="-50" max="50" value="${A.b}"></label><label><span>◐ Kontras</span><input type="range" id="rk" min="0" max="100" value="${A.k}"></label><label><span>✒️ Tebal teks</span><input type="range" id="rt2" min="0" max="100" value="${A.t}"></label><button class="sb" data-a="zreset" style="padding:5px 12px;font-size:12px">Reset</button></div><div class="fl">${F.map(([k,l])=>`<button class="sb" data-a="zf" data-v="${k}">${l}</button>`).join('')}<button class="sb" data-a="zadj">🎚️ Atur</button></div><div class="scBot"><button class="btn" style="width:100%" data-a="zsv">Simpan halaman ✓</button></div>`;fvPaint()}
-function fvPaint(){const o=filt(SC.base,SC.filter,SC.adj),f=$('#fv');SC.fo=o;f.width=o.width;f.height=o.height;f.getContext('2d').drawImage(o,0,0);fit(o);document.querySelectorAll('.fl [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===SC.filter))}
-document.addEventListener('input',e=>{const m={rb:'b',rk:'k',rt2:'t'}[e.target.id];if(!m)return;SC.adj[m]=+e.target.value;if(!SC.rq){SC.rq=1;requestAnimationFrame(()=>{SC.rq=0;fvPaint()})}});
+const fth=k=>{if(!SC.tiny||SC.tiny._of!==SC.base){SC.tiny=dscale(SC.base,150);if(SC.tiny===SC.base){const t=cnv(SC.base.width,SC.base.height);t.getContext('2d').drawImage(SC.base,0,0);SC.tiny=t}SC.tiny._of=SC.base}return filt(SC.tiny,k,SC.adj).toDataURL('image/jpeg',.7)};
+function scFilter(){const F=[['asli','Asli'],['warna','Warna'],['bw','Dokumen'],['abu','Abu-abu']],A=SC.adj;SC.baseW=SC.base.width;SC.prev=dscale(SC.base,720);
+  sct().innerHTML=tb(`<button class="sb ib" data-a="zrecrop" aria-label="Kembali">${ic('back',20)}</button>`,`Filter<span class="pgc">Hal. ${SC.pages.length+1}</span>`,`<button class="sb ib" data-a="zrot2" aria-label="Putar">${ic('rot',20)}</button>`)+`<div id="cw"><div id="cwi" class="pg"><canvas id="fv"></canvas></div></div><div class="fsw"><div class="adj" id="adj"><div class="ar"><span>Kecerahan</span><b id="rbv">${A.b}</b></div><input type="range" id="rb" min="-50" max="50" value="${A.b}"><div class="ar"><span>Kontras</span><b id="rkv">${A.k}</b></div><input type="range" id="rk" min="0" max="100" value="${A.k}"><div class="ar"><span>Tebal tulisan</span><b id="rtv">${A.t}</b></div><input type="range" id="rt2" min="0" max="100" value="${A.t}"><button class="sb" data-a="zreset" style="margin-top:8px">Reset</button></div><div class="fs">${F.map(([k,l])=>`<button class="fc" data-a="zf" data-v="${k}"><img alt="" src="${fth(k)}"><span>${l}</span></button>`).join('')}<button class="fc" data-a="zadj" id="fat"><i>${ic('sliders',24)}</i><span>Atur</span></button></div></div><div class="scBot"><button class="btn" style="width:100%" data-a="zsv">Simpan halaman ✓</button></div>`;fixR();fvPaint()}
+function fvPaint(){const o=filt(SC.prev,SC.filter,SC.adj),f=$('#fv');SC.fo=o;f.width=o.width;f.height=o.height;f.getContext('2d').drawImage(o,0,0);fit(o);document.querySelectorAll('.fs .fc[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===SC.filter))}
+const fixR1=i=>i.style.setProperty('--v',(i.value-i.min)/(i.max-i.min)),fixR=()=>document.querySelectorAll('input[type=range]').forEach(fixR1);
+document.addEventListener('input',e=>{if(e.target.type==='range')fixR1(e.target);const m={rb:'b',rk:'k',rt2:'t'}[e.target.id];if(!m)return;SC.adj[m]=+e.target.value;const L=$('#'+{rb:'rbv',rk:'rkv',rt2:'rtv'}[e.target.id]);if(L)L.textContent=e.target.value;if(!SC.rq){SC.rq=1;requestAnimationFrame(()=>{SC.rq=0;fvPaint()})}});
+document.addEventListener('change',e=>{if(['rb','rk','rt2'].includes(e.target.id)&&SC.base)document.querySelectorAll('.fs .fc[data-v]').forEach(b=>{const im=b.querySelector('img');if(im)im.src=fth(b.dataset.v)})});
+IC.back='<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>';IC.rot='<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>';IC.sliders='<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>';
 function zAct(a,b){switch(a){
   case 'zx':closeScn();break;
   case 'zd':closeScn();scanPages=SC.pages;openSheet('Simpan jadi PDF','<div id="sb">'+scanBody()+'</div>');break;
@@ -442,11 +473,11 @@ function zAct(a,b){switch(a){
   case 'zrot':if(SC.full)SC.full=rot90(SC.full);SC.img=rot90(SC.img);SC.pts=detect(SC.img);scCrop();break;
   case 'zgo':toast('Memproses…');setTimeout(()=>{SC.base=warp(SC.full||SC.img,SC.pts);SC.filter='warna';scFilter()},40);break;
   case 'zrecrop':scCrop();break;
-  case 'zadj':$('#adj').classList.toggle('on');if(SC.fo)fit(SC.fo);break;
-  case 'zreset':SC.adj={b:0,k:50,t:30};$('#rb').value=0;$('#rk').value=50;$('#rt2').value=30;fvPaint();break;
-  case 'zrot2':SC.base=rot90(SC.base);fvPaint();break;
-  case 'zf':SC.filter=b.dataset.v;toast('Memproses…');setTimeout(fvPaint,30);break;
-  case 'zsv':{const o=filt(SC.base,SC.filter,SC.adj);SC.pages.push({url:o.toDataURL('image/jpeg',.9),w:o.width,h:o.height});toast('Halaman '+SC.pages.length+' tersimpan ✓');conf(innerWidth/2,innerHeight/2);SC.q.length?scNext():scCam();break}}}
+  case 'zadj':$('#adj').classList.toggle('on');$('#fat').classList.toggle('on');break;
+  case 'zreset':SC.adj={b:0,k:50,t:30};['rb','rk','rt2'].forEach((id,i)=>{$('#'+id).value=[0,50,30][i]});$('#rbv').textContent=0;$('#rkv').textContent=50;$('#rtv').textContent=30;fixR();fvPaint();break;
+  case 'zrot2':SC.base=rot90(SC.base);scFilter();break;
+  case 'zf':{SC.filter=b.dataset.v;fvPaint();const c=$('#cwi');c.classList.remove('pp');void c.offsetWidth;c.classList.add('pp');break}
+  case 'zsv':toast('Menyimpan…');setTimeout(()=>{const o=filt(SC.base,SC.filter,SC.adj);SC.pages.push({url:o.toDataURL('image/jpeg',.9),w:o.width,h:o.height});toast('Halaman '+SC.pages.length+' tersimpan ✓');conf(innerWidth/2,innerHeight/2);SC.q.length?scNext():scCam()},30);break}}
 // deteksi kertas: Otsu + komponen terang terbesar + 4 sudut ekstrem
 function detect(c){const w=Math.min(300,c.width),h=Math.max(1,Math.round(c.height*w/c.width)),t=cnv(w,h);t.getContext('2d').drawImage(c,0,0,w,h);const d=t.getContext('2d').getImageData(0,0,w,h).data,N=w*h,g=new Uint8Array(N),hs=new Array(256).fill(0);
   for(let i=0;i<N;i++){const v=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])|0;g[i]=v;hs[v]++}
@@ -460,7 +491,7 @@ function detect(c){const w=Math.min(300,c.width),h=Math.max(1,Math.round(c.heigh
   return [a,b,c2,d2].map(q=>[q[1]/(w-1),q[2]/(h-1)])}
 // luruskan perspektif (homografi kotak→segiempat)
 function warp(c,n){const W=c.width,H=c.height,q=n.map(([x,y])=>[x*W,y*H]),ds=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-  let ow=Math.max(ds(q[0],q[1]),ds(q[3],q[2])),oh=Math.max(ds(q[0],q[3]),ds(q[1],q[2]));const k=Math.min(1,2000/Math.max(ow,oh,1));ow=Math.max(40,ow*k|0);oh=Math.max(40,oh*k|0);
+  let ow=Math.max(ds(q[0],q[1]),ds(q[3],q[2])),oh=Math.max(ds(q[0],q[3]),ds(q[1],q[2]));const k=Math.min(1,1600/Math.max(ow,oh,1));ow=Math.max(40,ow*k|0);oh=Math.max(40,oh*k|0);
   const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;let g=0,h=0;
   if(dx3||dy3){const de=dx1*dy2-dx2*dy1;g=(dx3*dy2-dx2*dy3)/de;h=(dx1*dy3-dx3*dy1)/de}
   const a=x1-x0+g*x1,b=x3-x0+h*x3,dd=y1-y0+g*y1,e=y3-y0+h*y3,sd=c.getContext('2d').getImageData(0,0,W,H).data,o=cnv(ow,oh),ox=o.getContext('2d'),od=ox.createImageData(ow,oh),p=od.data;
@@ -495,7 +526,7 @@ function prepPlanes(c,mode){const key=mode==='warna'?'c':'g',P=(c._pl=c._pl||{})
   return P[key]=pl}
 function filt(c,m,A){A=A||SC.adj;const w=c.width,h=c.height,o=cnv(w,h),x=o.getContext('2d'),N=w*h,cl=v=>v<0?0:v>255?255:v;
   if(m==='asli'){const id=c.getContext('2d').getImageData(0,0,w,h),p=id.data;if(A.b!==0||A.k!==50){const kf=.5+A.k/100;for(let i=0;i<N*4;i+=4)for(let k=0;k<3;k++)p[i+k]=cl((p[i+k]-128)*kf+128+A.b*2)}x.putImageData(id,0,0);return o}
-  const color=m==='warna',pl0=prepPlanes(c,m),a=A.t/100*.8,pl=a>0?pl0.map(q=>dilateU8(q,w,h,a)):pl0;
+  const color=m==='warna',pl0=prepPlanes(c,m),a=A.t/100*.8*Math.min(1,w/(SC.baseW||w)),pl=a>0?pl0.map(q=>dilateU8(q,w,h,a)):pl0;
   let hw=Math.max(.06,.26-(A.k-50)*.003);if(m==='abu')hw*=1.7;if(m==='bw')hw*=.85;const c0=.58-A.b*.004,lo=c0-hw,sp=2*hw,lut=new Uint8ClampedArray(256);
   for(let q=0;q<256;q++){let t=(q/160-lo)/sp;t=t<0?0:t>1?1:t;t=t*t*(3-2*t);lut[q]=Math.pow(t,1.2)*255}
   const id=x.createImageData(w,h),p=id.data;
@@ -554,7 +585,7 @@ function hintCard(){const H=[],st=streak();EXP.forEach(c=>{const L=S.budget[c];i
   if(late)H.push(`${late} tugas lewat deadline. Gaskeun sekarang! 🏃`);if(soon)H.push(`${soon} tugas deadline hari ini atau besok ⏰`);if(st)H.push(`Streak ${st} hari! Jangan sampai putus 🔥`);
   const ok=rcpState().filter(x=>!x.miss.length);if(ok.length)H.push(`Stok cukup buat bikin ${ok[0].r[0]} ${ok[0].r[1]}`);H.push('Ketuk aku buat tips lainnya ✨');
   return `<div class="card bub bc" data-a="hint"><div class="mas2">${masSVG(52)}</div><div>${H[HI%H.length]}</div></div>`}
-function statRow(){const {s:s0,v}=ipk(),{l,jt}=budTot();return `<div class="grid g3" style="margin-bottom:14px"><div class="card wal"><div class="mu">🔥 Streak</div><b>${streak()} hari</b></div><div class="card wal"><div class="mu">🎓 IPK</div><b>${s0?v.toFixed(2):'–'}</b></div><div class="card wal"><div class="mu">💸 Jatah/hari</div><b>${l?rp(jt):'–'}</b></div></div>`}
+function statRow(){const {s:s0,v}=ipk(),{l,jt}=budTot();return `<div class="grid g3 st" style="margin-bottom:14px"><div class="card wal"><div class="mu">🔥 Streak</div><b>${streak()} hari</b></div><div class="card wal"><div class="mu">🎓 IPK</div><b>${s0?v.toFixed(2):'–'}</b></div><div class="card wal"><div class="mu">💸 Jatah/hari</div><b>${l?rp(jt):'–'}</b></div></div>`}
 // Pengingat deadline (notifikasi lokal)
 const plug=n=>{const C=window.Capacitor;if(!C)return null;try{if(C.Plugins&&C.Plugins[n])return C.Plugins[n];if(C.isPluginAvailable&&!C.isPluginAvailable(n))return null;return C.registerPlugin(n)}catch(e){return null}};const LN=()=>plug('LocalNotifications');
 const notifCard=()=>`<div class="card bc" data-a="notif"><div class="row2"><div class="em">🔔</div><div style="flex:1"><b>Pengingat deadline</b><div class="mu">${S.notif?'Aktif: H-1 jam 19.00 dan hari-H jam 07.00':'Ketuk buat mengaktifkan notifikasi'}</div></div><span class="chip ${S.notif?'on':''}">${S.notif?'ON':'OFF'}</span></div>${S.notif?'<button class="btn s g" data-a="ntest" style="margin-top:10px">Tes notifikasi</button>':''}</div>`;
@@ -959,7 +990,7 @@ let LP='bulan';
 function lapRange(p){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),L=d=>d.toLocaleDateString('id-ID',{month:'long',year:'numeric'});if(p==='lalu'){const a=new Date(y,m-1,1);return[dstr(a),dstr(new Date(y,m,0)),L(a)]}if(p==='30')return[dAgo(29),today(),'30 hari terakhir'];return[dstr(new Date(y,m,1)),today(),L(n)]}
 function lapData(p){const [f,t,lbl]=lapRange(p),tx=S.tx.filter(x=>x.date>=f&&x.date<=t),out=tx.filter(x=>x.type==='out'),sum=a=>a.reduce((q,x)=>q+x.amt,0),by={};out.forEach(x=>{const c=x.cat||'lain';by[c]=(by[c]||0)+x.amt});const days=Math.max(1,Math.round((new Date(t)-new Date(f))/864e5)+1);
   return{f,t,lbl,out:sum(out),inn:sum(tx.filter(x=>x.type==='in')),by:Object.entries(by).sort((a,b)=>b[1]-a[1]),big:out.slice().sort((a,b)=>b.amt-a.amt).slice(0,6),list:tx.slice().sort((a,b)=>a.date.localeCompare(b.date)),days,avg:sum(out)/days,saldo:S.wallets.reduce((q,w)=>q+bal(w),0)}}
-function vLaporan(){const D=lapData(LP);return `<div class="chips" style="margin-bottom:12px">${[['bulan','Bulan ini'],['lalu','Bulan lalu'],['30','30 hari']].map(([k,l])=>`<button class="chip ${LP===k?'on':''}" data-a="lpp" data-v="${k}">${l}</button>`).join('')}</div><div class="card a"><div class="mu">Pengeluaran · ${esc(D.lbl)}</div><div class="big" data-n="${D.out}">${rp(D.out)}</div><div class="mu">Masuk ${rp(D.inn)} · rata-rata ${rp(D.avg)}/hari · ${D.list.length} transaksi</div></div><div class="card"><h2>Kategori terbesar</h2>${D.by.slice(0,4).map(([c,v])=>`<div class="it"><div class="em">${CATS[c][0]}</div><div class="b">${CATS[c][1]}</div><b>${rp(v)}</b></div>`).join('')||empty('🧾','Belum ada pengeluaran di periode ini')}</div><button class="btn" style="width:100%;margin-bottom:10px" data-a="lppdf">📄 Buat laporan PDF</button><div class="row2"><button class="btn g" style="flex:1" data-a="lpimg">🖼️ Bagikan gambar</button><button class="btn g" style="flex:1" data-a="lpmsg">💬 Draf pesan ke ortu</button></div>`}
+function vLaporan(){const D=lapData(LP);return `<div class="chips" style="margin-bottom:12px">${[['bulan','Bulan ini'],['lalu','Bulan lalu'],['30','30 hari']].map(([k,l])=>`<button class="chip ${LP===k?'on':''}" data-a="lpp" data-v="${k}">${l}</button>`).join('')}</div><div class="card a"><div class="mu">Pengeluaran · ${esc(D.lbl)}</div><div class="big" data-n="${D.out}">${rp(D.out)}</div><div class="mu">Masuk ${rp(D.inn)} · rata-rata ${rp(D.avg)}/hari · ${D.list.length} transaksi</div></div><div class="card"><h2>Kategori terbesar</h2>${D.by.slice(0,4).map(([c,v])=>`<div class="it"><div class="em">${CATS[c][0]}</div><div class="b">${CATS[c][1]}</div><b>${rp(v)}</b></div>`).join('')||empty('🧾','Belum ada pengeluaran di periode ini')}</div><button class="btn" style="width:100%;margin-bottom:10px" data-a="lppdf">📄 Buat laporan PDF</button><div class="row2"><button class="btn g" style="flex:1" data-a="lpimg">🖼️ Bagikan gambar</button><button class="btn g" style="flex:1" data-a="lpmsg">💬 Pesan ke ortu</button></div>`}
 async function lapPages(D){const W=1080,H=1527,F='Fredoka,ui-rounded,system-ui,sans-serif',P=[],A=THEMES[S.theme||0].a[0];
   const mk=()=>{const c=cnv(W,H),x=c.getContext('2d');x.fillStyle='#fffdf7';x.fillRect(0,0,W,H);return[c,x]};
   const hdr=(x,t,sub)=>{x.fillStyle=A;x.fillRect(0,0,W,190);x.fillStyle=IK;x.fillRect(0,190,W,6);x.textAlign='left';x.font=`700 60px ${F}`;x.fillText(t,60,95);x.font=`600 30px ${F}`;x.fillText(sub,60,150)};
@@ -1055,7 +1086,7 @@ function holdBuy(id){const h=S.hold.find(x=>x.id===id);if(!h)return;openSheet('J
 // Latihan presentasi & ajari maskot (AI)
 let CO={mode:'',topic:'',kind:'',lvl:'',n:5,notes:'',busy:false,done:false,hist:[]};
 const KIND={presentasi:['dosen penguji presentasi tugas','Presentasi'],sidang:['dosen penguji sidang','Sidang'],wawancara:['pewawancara HRD untuk magang','Wawancara']};
-const coCard=()=>`<div class="card"><h2>🎓 Latihan & belajar</h2><div class="mu" style="margin-bottom:10px">Dengan AI: dilatih jadi penguji, atau mengajari maskot sampai kamu benar-benar paham.</div><div class="row2"><button class="btn" style="flex:1" data-a="colat">🎤 Latihan presentasi</button><button class="btn g" style="flex:1" data-a="coaj">🧠 Ajari maskot</button></div></div>`;
+const coCard=()=>`<div class="card"><h2>🎓 Latihan & belajar</h2><div class="mu" style="margin-bottom:10px">Dengan AI: dilatih jadi penguji, atau mengajari maskot sampai kamu benar-benar paham.</div><div class="row2"><button class="btn" style="flex:1" data-a="colat">🎤 Presentasi</button><button class="btn g" style="flex:1" data-a="coaj">🧠 Ajari maskot</button></div></div>`;
 function coLatSheet(){openSheet('🎤 Latihan presentasi/sidang','<div class="mu" style="margin-bottom:6px">Jenis</div>'+chips('ck',[['presentasi','Presentasi'],['sidang','Sidang'],['wawancara','Wawancara']],'presentasi')+'<div style="height:10px"></div>'+fld('ct2','Topik','text','Normalisasi database')+'<label class="f"><span>Ringkasan materi (opsional)</span><textarea id="cnt" rows="3" placeholder="Tempel poin penting biar pertanyaannya sesuai"></textarea></label><div class="mu" style="margin:2px 0 6px">Jumlah pertanyaan</div>'+chips('cq',[['3','3'],['5','5'],['7','7']],'5')+'<div style="height:14px"></div>','Mulai latihan',()=>{const t=val('ct2').trim();if(!t)return toast('Isi topiknya dulu');if(!aiK()){aiKeySheet();return false}CO={mode:'latih',topic:t,kind:CV.ck,n:+CV.cq,notes:val('cnt').trim(),lvl:'',busy:false,done:false,hist:[]};coOpen();coSend('Aku siap, silakan mulai.');return true})}
 function coAjSheet(){openSheet('🧠 Ajari '+esc(S.mas.name),fld('ct3','Konsep yang mau kamu ajarkan','text','Hukum Newton 2')+'<div class="mu" style="margin:2px 0 6px">Tingkat</div>'+chips('cl',[['SMA','SMA'],['kuliah','Kuliah']],'kuliah')+'<div class="mu" style="margin:10px 0">Jelaskan ke maskot pakai bahasamu sendiri. Dia akan pura-pura bingung dan bertanya. Di akhir, AI menunjukkan bagian yang belum kamu kuasai.</div>','Mulai',()=>{const t=val('ct3').trim();if(!t)return toast('Isi konsepnya dulu');if(!aiK()){aiKeySheet();return false}CO={mode:'ajari',topic:t,lvl:CV.cl,n:4,kind:'',notes:'',busy:false,done:false,hist:[{r:'assistant',t:'Halo! Aku belum paham sama sekali soal '+t+'. Coba jelasin ke aku dari awal ya, pakai bahasa yang gampang 🙋'}]};coOpen();return true})}
 const latihSys=(asked,ua)=>`Kamu ${S.mas.name}, tapi sekarang berperan sebagai ${KIND[CO.kind][0]}. Topik: ${CO.topic}.${CO.notes?' Materi pengguna: '+CO.notes+'.':''} Aturan: ajukan SATU pertanyaan per giliran dalam bahasa Indonesia yang tegas tapi sopan. Setelah pengguna menjawab, beri tanggapan singkat (1-2 kalimat tentang kelebihan atau kekurangan jawabannya), lalu ajukan pertanyaan berikutnya. Total ${CO.n} pertanyaan; sejauh ini sudah ${asked} pertanyaan diajukan dan pengguna menjawab ${ua-1} kali. ${ua-1>=CO.n?'Pertanyaan sudah habis: BERI PENILAIAN AKHIR sekarang dengan selesai=true.':''} Kalau pengguna minta selesai atau dinilai, beri penilaian akhir. Balas HANYA JSON valid: {"balas":"teks","selesai":false,"skor":0,"kelebihan":["",""],"perbaikan":["",""],"saran":""}. Isi skor (0-100), kelebihan, perbaikan, dan saran HANYA saat selesai=true.`;
