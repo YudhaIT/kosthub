@@ -273,6 +273,41 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:borde
 .mh{display:flex;gap:8px;margin-bottom:12px;flex-wrap:nowrap}.mh .chip{flex:1;font-size:22px;min-height:50px;padding:0}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.mgrid small{color:var(--mu);font-weight:800}.mgrid i{display:block}
 .mc{aspect-ratio:1;border:2px solid var(--bd);border-radius:10px;background:var(--card);font-weight:800;font-size:12px;padding:0;min-height:0;color:var(--ink)}.mc.f{color:#2b2118}.mc.td{outline:3px solid var(--a)}
+/* ---- tampilan modern & interaktif ---- */
+@property --a{syntax:'<color>';inherits:true;initial-value:#ffd84d}
+body{transition:--a .55s ease}
+body::after{content:"";position:fixed;left:-30vmax;top:-30vmax;width:160vmax;height:160vmax;pointer-events:none;z-index:-1;background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--a) 24%,transparent) 0,transparent 30%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--a) 18%,transparent) 0,transparent 28%),radial-gradient(circle at 62% 18%,#8cc8ff26 0,transparent 24%);animation:aur 28s ease-in-out infinite alternate;will-change:transform}
+@keyframes aur{to{transform:translate3d(8vmax,5vmax,0) rotate(8deg)}}
+.nofx body::after{display:none}.nofx .tilt{transform:none!important}.nofx .msv .look{transform:none!important}
+.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff55,transparent 55%);opacity:var(--go,0);transition:opacity .35s}
+.msv .look{transform:translate(calc(var(--ex,0)*6px),calc(var(--ey,0)*4px));transition:transform .15s ease-out}
+.btn,.chip,.gear,.gb{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}.chip:active,.gear:active{transform:scale(.93)}
+.btn:not(.g):not(.fab){box-shadow:var(--sh),0 0 22px -6px var(--a)}.btn:not(.g):not(.fab):active{box-shadow:1px 1px 0 var(--shc)}
+.chip.on{box-shadow:2px 2px 0 var(--shc),0 0 18px -5px var(--a)}.ind{box-shadow:0 0 22px -4px var(--a)}
+.fab{box-shadow:0 4px 0 var(--shc),0 0 28px -4px var(--a)!important}
+#app.dr>*{animation:slr .42s cubic-bezier(.2,.9,.3,1) both!important}#app.dl>*{animation:sll .42s cubic-bezier(.2,.9,.3,1) both!important}
+@keyframes slr{from{opacity:0;transform:translateX(46px)}}@keyframes sll{from{opacity:0;transform:translateX(-46px)}}
+/* ---- intro v4: interaktif ---- */
+.ist{position:absolute;inset:0;display:flex}
+.ist i{flex:1;position:relative;overflow:hidden;will-change:transform;transition:transform .7s cubic-bezier(.77,0,.18,1) calc(var(--i)*55ms);background:radial-gradient(#ffffff80 2px,transparent 2px) calc(var(--i)*-16.6667vw) 0/26px 26px,radial-gradient(circle at 50% 40%,#fff3ad 0,#ffe27a 26%,#ffd84d 56%,#ffb73a 100%) calc(var(--i)*20%) 0/600% 100%}
+#intro.out .ist i{transform:translate3d(0,-101%,0)}#intro.out .ist i:nth-child(even){transform:translate3d(0,101%,0)}
+.ibl{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.ibl.b1{width:70vmax;height:70vmax;left:-25vmax;top:-20vmax;background:radial-gradient(circle,#ffffff66,transparent 62%);animation:blb 9s ease-in-out infinite alternate}
+.ibl.b2{width:60vmax;height:60vmax;right:-22vmax;bottom:-18vmax;background:radial-gradient(circle,#ff9a5c55,transparent 62%);animation:blb 11s ease-in-out infinite alternate-reverse}
+.ibl.b3{width:45vmax;height:45vmax;left:30%;top:40%;background:radial-gradient(circle,#ffe9a888,transparent 60%);animation:blb 13s ease-in-out infinite alternate}
+@keyframes blb{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.pxa{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out;transform:translate3d(calc(var(--px,0)*-16px),calc(var(--py,0)*-12px),0)}
+.pxb{display:flex;flex-direction:column;align-items:center;transition:transform .25s ease-out;transform:translate3d(calc(var(--px,0)*10px),calc(var(--py,0)*8px),0)}
+.ig2{cursor:pointer}.ig2.hop{animation:ihop .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ihop{0%{transform:none}35%{transform:translateY(-34px) scale(.92,1.1) rotate(-6deg)}65%{transform:translateY(0) scale(1.14,.86)}100%{transform:none}}
+.ibub{position:absolute;left:50%;top:-46px;transform:translateX(-50%) scale(.6);background:#fffdf7;border:2px solid #2b2118;border-radius:14px;padding:6px 12px;font-weight:800;font-size:13px;color:#2b2118;white-space:nowrap;opacity:0;box-shadow:2px 2px 0 #2b2118;z-index:5}
+.ibub.on{animation:bubp .4s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes bubp{to{opacity:1;transform:translateX(-50%) scale(1)}}
+.ibub::after{content:"";position:absolute;left:50%;bottom:-8px;width:10px;height:10px;background:#fffdf7;border-right:2px solid #2b2118;border-bottom:2px solid #2b2118;transform:translateX(-50%) rotate(45deg)}
+.iin{position:absolute;left:50%;bottom:calc(52px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2b2118;color:#ffd84d;border:0;border-radius:99px;padding:12px 28px;font:700 16px Fredoka,ui-rounded,system-ui,sans-serif;box-shadow:0 8px 24px -6px #0006;animation:fin .5s 2.1s both,iinp 1.6s ease-in-out 2.6s infinite;z-index:6;min-height:0}
+@keyframes iinp{50%{transform:translateX(-50%) scale(1.06)}}
+.ihint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12px;font-weight:800;color:#2b2118a0;animation:fin .5s 2.3s both;z-index:6}
+#intro.out .iin,#intro.out .ihint,#intro.out .ibl{opacity:0;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -441,7 +476,7 @@ document.addEventListener('click',async e=>{
 });
 
 function conf(x,y,e=['🎉','✨','⭐','💖','🍀']){for(let i=0;i<12;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*80;s.className='cf';s.textContent=e[i%e.length];s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
-function anim(){const a=$('#app');a.classList.add('anim');setTimeout(()=>a.classList.remove('anim'),900);document.querySelectorAll('.big[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);{const v=n*(1-Math.pow(1-k,3));el.textContent=el.dataset.d?v.toFixed(2):rp(v)}if(k<1)requestAnimationFrame(f)})(t0)})}
+function anim(){const a=$('#app');a.classList.add('anim');setTimeout(()=>a.classList.remove('anim','dr','dl'),900);document.querySelectorAll('.big[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);{const v=n*(1-Math.pow(1-k,3));el.textContent=el.dataset.d?v.toFixed(2):rp(v)}if(k<1)requestAnimationFrame(f)})(t0)})}
 
 /* ===== Scanner ala CamScanner ===== */
 let SC={pages:[],q:[],img:null,pts:[],base:null,filter:'warna',stream:null,adj:{b:0,k:50,t:30},fo:null,rq:0},drag=-1;
@@ -615,6 +650,7 @@ async function sched(){const n=LN();if(!n||!S.notif)return;try{const q=await n.g
 function xAct(a,b){const id=b.dataset.id,v=b.dataset.v;switch(a){
   case 'usub':usub=v;render();return 1;
   case 'bset':budSheet(id);return 1;
+  case 'sfx':S.fx=S.fx===false;save();applyFx();stRef();return 1;
   case 'agenda':agendaSheet();return 1;
   case 'agfocus':closeSheet();if(v)S.fcSel=v;tab='harian';hsub='fokus';FT.mode='fokus';if(!FT.run){FT.dur=FT.left=1500}save();render(1);return 1;
   case 'tjopen':tjSheet();return 1;
@@ -722,13 +758,13 @@ const IK='#2b2118',COLS=['#fff7e6','#d9f7e8','#ffe0e6','#dff0ff','#ece0ff','#ffe
 const THEMES=[{n:'Pastel',a:['#ffd84d','#7be0a8','#8cc8ff','#ffb48a','#ff9aa8','#c9a8ff']},{n:'Matcha',a:['#c8e06c','#7ed3a0','#9ad7c4','#e8c872','#f0a88a','#b7c9ff']},{n:'Senja',a:['#ffb347','#ff8a5c','#ff6f91','#ffc371','#ff9a9e','#d4a5ff']},{n:'Laut',a:['#7fd6ff','#5ee3c4','#79a8ff','#8ce9ff','#ffb4c8','#b9a2ff']},{n:'Anggur',a:['#d7a8ff','#a8e6cf','#b5b9ff','#ffc8dd','#ffafcc','#cdb4ff']}];
 function masSVG(sz){const m=S.mas,st=`stroke="${IK}" stroke-width="6" stroke-linejoin="round"`;
   const H={toga:`<path d="M62 66v20q38 16 76 0V66" fill="#568cd6" ${st}/><polygon points="26,60 100,28 174,60 100,86" fill="#8cc8ff" ${st}/><path d="M160 64v28" stroke="${IK}" stroke-width="5"/><circle cx="160" cy="96" r="7" fill="#ffd84d" stroke="${IK}" stroke-width="4"/>`,kupluk:`<path d="M44 66Q100-30 156 66z" fill="#ff7b8a" ${st}/><rect x="38" y="62" width="124" height="18" rx="9" fill="#ffb3bd" ${st}/><circle cx="100" cy="22" r="11" fill="#fff" ${st}/>`,mahkota:`<path d="M52 70l8-38 26 24 14-30 14 30 26-24 8 38z" fill="#ffd84d" ${st}/>`,pita:`<path d="M142 62l32-20v40zM142 62l-32-20v40z" fill="#ff9db1" ${st}/><circle cx="142" cy="62" r="9" fill="#ff7b9c" ${st}/>`,none:''}[m.hat]||'';
-  return `<svg class="msv" viewBox="0 0 200 200" width="${sz}" height="${sz}"><ellipse cx="68" cy="176" rx="22" ry="13" fill="#ffbe78" ${st}/><ellipse cx="132" cy="176" rx="22" ry="13" fill="#ffbe78" ${st}/><ellipse cx="100" cy="112" rx="76" ry="64" fill="${m.color}" ${st}/><ellipse cx="46" cy="132" rx="14" ry="8" fill="#ff9db1"/><ellipse cx="154" cy="132" rx="14" ry="8" fill="#ff9db1"/><g class="eyes"><ellipse cx="72" cy="108" rx="9" ry="14" fill="${IK}"/><ellipse cx="128" cy="108" rx="9" ry="14" fill="${IK}"/><circle cx="75" cy="102" r="3.5" fill="#fff"/><circle cx="131" cy="102" r="3.5" fill="#fff"/></g><path d="M86 128q7 9 14 0q7 9 14 0" fill="none" stroke="${IK}" stroke-width="5" stroke-linecap="round"/>${H}</svg>`}
+  return `<svg class="msv" viewBox="0 0 200 200" width="${sz}" height="${sz}"><ellipse cx="68" cy="176" rx="22" ry="13" fill="#ffbe78" ${st}/><ellipse cx="132" cy="176" rx="22" ry="13" fill="#ffbe78" ${st}/><ellipse cx="100" cy="112" rx="76" ry="64" fill="${m.color}" ${st}/><ellipse cx="46" cy="132" rx="14" ry="8" fill="#ff9db1"/><ellipse cx="154" cy="132" rx="14" ry="8" fill="#ff9db1"/><g class="look"><g class="eyes"><ellipse cx="72" cy="108" rx="9" ry="14" fill="${IK}"/><ellipse cx="128" cy="108" rx="9" ry="14" fill="${IK}"/><circle cx="75" cy="102" r="3.5" fill="#fff"/><circle cx="131" cy="102" r="3.5" fill="#fff"/></g></g><path d="M86 128q7 9 14 0q7 9 14 0" fill="none" stroke="${IK}" stroke-width="5" stroke-linecap="round"/>${H}</svg>`}
 const applyTheme=()=>{const r=document.documentElement;if(S.mode==='terang')r.dataset.theme='light';else if(S.mode==='gelap')r.dataset.theme='dark';else delete r.dataset.theme};
 function settingsBody(){const m=S.mas,L=(t,h)=>`<div class="mu" style="margin-top:6px">${t}</div><div class="chips" style="margin:6px 0 12px">${h}</div>`;
   return `<div style="text-align:center">${masSVG(110)}</div><label class="f"><span>Nama kamu</span><input id="un" value="${esc(S.name)}" placeholder="Anak kost" maxlength="16"></label><label class="f"><span>Nama maskot</span><input id="mn" value="${esc(m.name)}" maxlength="12"></label><div class="mu">Warna maskot</div><div class="sw">${COLS.map((c,ci)=>`<button class="swb ${m.color===c?'on':''} ${CN[ci]>lv()?'lk':''}" style="background:${c}" data-a="scol" data-v="${ci}" aria-label="warna">${CN[ci]>lv()?'🔒':''}</button>`).join('')}</div>`+
   L('Topi',HATS.map(([k,l])=>`<button class="chip ${m.hat===k?'on':''}" data-a="shat" data-v="${k}">${l}${HN[k]>lv()?' 🔒Lv'+HN[k]:''}</button>`).join(''))+
   L('Tema warna',THEMES.map((t,i)=>`<button class="chip ${S.theme===i?'on':''}" data-a="sth" data-v="${i}"><span class="dots2">${t.a.slice(0,4).map(c=>`<b style="background:${c}"></b>`).join('')}</span> ${t.n}${TN[i]>lv()?' 🔒Lv'+TN[i]:''}</button>`).join(''))+
-  L('Mode tampilan',[['auto','🌗 Otomatis'],['terang','☀️ Terang'],['gelap','🌙 Gelap']].map(([k,l])=>`<button class="chip ${S.mode===k?'on':''}" data-a="smode" data-v="${k}">${l}</button>`).join(''))+
+  L('Mode tampilan',[['auto','🌗 Otomatis'],['terang','☀️ Terang'],['gelap','🌙 Gelap']].map(([k,l])=>`<button class="chip ${S.mode===k?'on':''}" data-a="smode" data-v="${k}">${l}</button>`).join('')+`<button class="chip ${S.fx===false?'':'on'}" data-a="sfx">✨ Efek ${S.fx===false?'OFF':'ON'}</button>`)+
   L('Keamanan',S.pin?'<button class="chip on" data-a="spin" data-v="chg">🔑 Ganti PIN</button><button class="chip" data-a="spin" data-v="del">🗑️ Hapus PIN</button><button class="chip" data-a="spin" data-v="now">🔒 Kunci sekarang</button><button class="chip '+(S.bio?'on':'')+'" data-a="sbio">👆 Sidik jari: '+(S.bio?'ON':'OFF')+'</button>':'<button class="chip on" data-a="spin" data-v="new">🔒 Pasang PIN</button>')+(S.pin?'<div class="mu">Lupa PIN? Data bisa dihapus lewat Pengaturan Android → Aplikasi → KostHub → Hapus data.</div>':'')+L('Data & backup','<button class="chip on" data-a="bkup">💾 Buat backup</button><label class="chip">📥 Pulihkan<input id="bkf" type="file" accept=".json,application/json" hidden></label>')+'<div class="mu">'+(S.lastBackup?'Backup terakhir: '+S.lastBackup:'Belum pernah backup')+'. File backup berisi semua data dan berkas, kecuali PIN.</div><div style="height:12px"></div>'}
 const settings=f=>openSheet(f?'Kenalan dulu yuk 👋':'Pengaturan','<div id="stb">'+settingsBody()+'</div>','Selesai',()=>true);
 const stRef=()=>{const b=$('#stb');if(b){const y=$('#sh').scrollTop;b.innerHTML=settingsBody();$('#sh').scrollTop=y}applyTheme();render()};
@@ -751,12 +787,18 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)HID=Date.no
 if(window.visualViewport){const f=()=>{const o=$('#ov'),v=visualViewport;o.style.top=v.offsetTop+'px';o.style.height=v.height+'px'};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f)}
 document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#sh')&&/INPUT|TEXTAREA/.test(e.target.tagName))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300)});
 // intro
-function runIntro(){const I=$('#intro'),cols=[...THEMES[S.theme||0].a,'#ffffff','#2b2118'],R=(a,b)=>a+Math.random()*(b-a),hr=new Date().getHours(),gr=hr<11?'pagi':hr<15?'siang':hr<18?'sore':'malam',st=streak();
+function runIntro(){const I=$('#intro'),cols=[...THEMES[S.theme||0].a,'#ffffff','#2b2118'],R=(a,b)=>a+Math.random()*(b-a),hr=new Date().getHours(),gr=hr<11?'pagi':hr<15?'siang':hr<18?'sore':'malam',st=streak(),t00=Date.now();
   const cf=Array.from({length:52},(_,k)=>{const a=R(0,6.283),d=R(90,220),sz=R(6,13),sh=k%3;return `<i class="ic" style="--dx:${Math.cos(a)*d|0}px;--dy:${(Math.sin(a)*d*.8-70)|0}px;--fy:${R(180,340)|0}px;--r:${R(-420,420)|0}deg;background:${cols[k%cols.length]};width:${sz|0}px;height:${(sh===1?sz:sz*1.8)|0}px;border-radius:${sh===1?'50%':'2px'};animation-delay:${(.76+R(0,.1)).toFixed(2)}s"></i>`}).join('');
   const dust=[-1,1].flatMap(g=>[0,1].map(j=>`<i style="left:${g*(34+j*24)}px;--x:${g*(60+j*40)}px;animation-delay:${(.78+j*.05).toFixed(2)}s"></i>`)).join('');
   const stk=[['📚',8,14],['🪙',82,10],['🍜',12,72],['⏰',84,68],['🎓',48,5],['🧺',4,44],['📝',90,40],['✨',68,88],['☕',28,88]].map(([e,l,t],k)=>`<i style="left:${l}%;top:${t}%;animation-delay:${(k*.1).toFixed(2)}s,${(k*.12+.2).toFixed(2)}s;animation-duration:${(4.5+k%3).toFixed(1)}s,.6s">${e}</i>`).join('');
-  I.innerHTML=`<div class="ipl"></div><div class="ipr"></div><div class="ibg">${stk}</div><div class="icn"><div class="ig2"><div class="ird r1"></div><div class="ird r2"></div><div class="icf">${cf}</div><div class="idu">${dust}</div><div class="imm">${masSVG(168)}</div></div><div class="ish"></div><div class="itt">${[...'KostHub'].map((c,k)=>`<span><b style="--i:${k}">${c}</b></span>`).join('')}</div><svg class="isq" viewBox="0 0 240 14"><path d="M4 9C40 2 70 14 120 7S200 3 236 9"/></svg><div class="itg">Selamat ${gr}${S.name?', '+esc(S.name):''}!</div><div class="ibd"><span>Lv ${lv()} · ${ttl(lv())}</span>${st?`<span>🔥 ${st} hari</span>`:''}</div></div>`;
-  const end=()=>{if(I.dataset.d)return;I.dataset.d=1;I.classList.add('out');setTimeout(()=>{I.remove();if(S.pin)pinOpen('check');else if(!S.seen){S.seen=true;save();settings(true)}},800)};I.onclick=end;setTimeout(end,3000)}
+  I.innerHTML=`<div class="ist">${[0,1,2,3,4,5].map(i=>`<i style="--i:${i}"></i>`).join('')}</div><div class="ibl b1"></div><div class="ibl b2"></div><div class="ibl b3"></div><div class="pxa"><div class="ibg">${stk}</div></div><div class="icn"><div class="pxb"><div class="ig2" id="igm"><div class="ird r1"></div><div class="ird r2"></div><div class="icf">${cf}</div><div class="idu">${dust}</div><div class="imm">${masSVG(168)}</div><div class="ibub" id="ibub"></div></div><div class="ish"></div></div><div class="itt">${[...'KostHub'].map((c,k)=>`<span><b style="--i:${k}">${c}</b></span>`).join('')}</div><svg class="isq" viewBox="0 0 240 14"><path d="M4 9C40 2 70 14 120 7S200 3 236 9"/></svg><div class="itg">Selamat ${gr}${S.name?', '+esc(S.name):''}!</div><div class="ibd"><span>Lv ${lv()} · ${ttl(lv())}</span>${st?`<span>🔥 ${st} hari</span>`:''}</div></div><button class="iin" id="iin">Masuk ›</button><div class="ihint">atau geser ke atas</div>`;
+  let T,taps=0;const say=t=>{const b=$('#ibub');if(b){b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}};
+  const end=()=>{if(I.dataset.d)return;I.dataset.d=1;clearTimeout(T);I.classList.add('out');setTimeout(()=>{I.remove();if(S.pin)pinOpen('check');else if(!S.seen){S.seen=true;save();settings(true)}},1050)},arm=ms=>{clearTimeout(T);T=setTimeout(end,ms)};
+  arm(4300);setTimeout(()=>say('Hai'+(S.name?', '+S.name:'')+'! Ketuk aku 👆'),1900);
+  const g=$('#igm');g.addEventListener('click',ev=>{ev.stopPropagation();taps++;g.classList.remove('hop');void g.offsetWidth;g.classList.add('hop');const r=g.getBoundingClientRect();conf(r.left+r.width/2,r.top+r.height/2,['✨','⭐','💛','🎉']);say(['Hehe, geli! 😆','Ketuk lagi dong ✨','Ih, nakal 😝','Oke oke, ayo masuk!'][Math.min(taps-1,3)]);arm(taps>=4?900:3200)});
+  $('#iin').onclick=ev=>{ev.stopPropagation();end()};I.addEventListener('click',()=>{if(Date.now()-t00>1500)end()});
+  const par=e=>{I.style.setProperty('--px',(e.clientX/innerWidth*2-1).toFixed(2));I.style.setProperty('--py',(e.clientY/innerHeight*2-1).toFixed(2))};I.addEventListener('pointermove',par);I.addEventListener('pointerdown',par);
+  let ty=0;I.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});I.addEventListener('touchend',e=>{if(ty-e.changedTouches[0].clientY>70)end()},{passive:true})}
 
 /* ===== XP, fokus, rekap ===== */
 const HN={toga:1,none:1,pita:1,kupluk:1,mahkota:1},CN=[1,1,1,1,1,1],TN=[1,1,1,1,1],LT=[[1,'Maba Kost'],[3,'Anak Kost Rajin'],[5,'Mahasiswa Teladan'],[8,'Suhu Hemat'],[12,'Legenda Kampus'],[16,'Sultan Kost']];
@@ -1200,7 +1242,19 @@ function tjLog(){const n=new Date();JM=JM||{y:n.getFullYear(),m:n.getMonth()};co
   let cells='';for(let i=0;i<off;i++)cells+='<i></i>';for(let d=1;d<=days;d++){const k=pre+'-'+String(d).padStart(2,'0'),e=J[k];cells+=`<button class="mc ${e?'f':''} ${k===today()?'td':''}" ${e?`style="background:${MC[e.mood-1]}"`:''} data-a="mday" data-v="${k}">${d}</button>`}
   const ent=Object.entries(J).filter(([k])=>k.startsWith(pre)).sort().reverse(),avg=ent.length?(ent.reduce((a,[,e])=>a+e.mood,0)/ent.length).toFixed(1):'-';
   openSheet('📖 Jurnal',`<div class="row2" style="justify-content:space-between;margin-bottom:8px"><button class="btn s g" data-a="mnav" data-v="-1">‹</button><b>${first.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><button class="btn s g" data-a="mnav" data-v="1">›</button></div><div class="mgrid">${['S','S','R','K','J','S','M'].map(x=>`<small>${x}</small>`).join('')}${cells}</div><div class="mu" style="margin:8px 0">Rata-rata mood bulan ini: <b>${avg}</b> · ${ent.length} hari tercatat</div><div id="mdet"></div>${ent.slice(0,6).map(([k,e])=>mdetHTML(k,e)).join('')}`)}
-applyTheme();render(1);sched();runIntro();
+
+/* ===== interaksi: mata melirik, kartu miring, geser antar tab ===== */
+const applyFx=()=>document.documentElement.classList.toggle('nofx',S.fx===false),fxOff=()=>document.documentElement.classList.contains('nofx');
+let _er=0,TL=null,SW=null;
+const look=e=>{if(_er||fxOff())return;_er=requestAnimationFrame(()=>{_er=0;const r=document.documentElement.style;r.setProperty('--ex',(e.clientX/innerWidth*2-1).toFixed(2));r.setProperty('--ey',(e.clientY/innerHeight*2-1).toFixed(2))})};
+document.addEventListener('pointermove',look,{passive:true});document.addEventListener('pointerdown',look,{passive:true});
+document.addEventListener('pointerdown',e=>{if(fxOff())return;const c=e.target.closest&&e.target.closest('.card.a,.card.bc');if(!c||e.target.closest('button,input,select,textarea'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.setProperty('--ry',((x-.5)*10).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(1)+'deg');c.style.setProperty('--gx',(x*100).toFixed(0)+'%');c.style.setProperty('--gy',(y*100).toFixed(0)+'%');c.style.setProperty('--go',1);TL=c},{passive:true});
+const tiltEnd=()=>{if(TL){TL.style.setProperty('--rx','0deg');TL.style.setProperty('--ry','0deg');TL.style.setProperty('--go',0);TL=null}};
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,tiltEnd,true));
+function tabGo(k,dir){tab=k;VT.open=false;const a=$('#app');a.classList.remove('dr','dl');a.classList.add(dir>0?'dr':'dl');render(1);scrollTo(0,0)}
+document.addEventListener('touchstart',e=>{const t=e.touches[0];SW={x:t.clientX,y:t.clientY,ok:e.touches.length===1&&!e.target.closest('input,textarea,select,.fs,.th,.hd')&&!document.querySelector('#scn.on,#chat.on,#coach.on,#wr.on,#lock.on,#ov.on,#intro')}},{passive:true});
+document.addEventListener('touchend',e=>{if(!SW||!SW.ok)return;const t=e.changedTouches[0],dx=t.clientX-SW.x,dy=t.clientY-SW.y;SW=null;if(Math.abs(dx)>90&&Math.abs(dx)>Math.abs(dy)*2.2){const i=TABS.findIndex(x=>x[0]===tab),j=i+(dx<0?1:-1);if(j>=0&&j<TABS.length)tabGo(TABS[j][0],dx<0?1:-1)}},{passive:true});
+applyTheme();applyFx();render(1);sched();runIntro();
 </script>
 </body>
 </html>
