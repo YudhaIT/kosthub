@@ -65,7 +65,7 @@ nav button.on{background:var(--a);color:var(--on);border-color:var(--bd)}
 }
 
 @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#app.anim>*{animation:pop .34s cubic-bezier(.2,.8,.3,1) both}#app.anim>*:nth-child(n+8){animation:none}.card{contain:layout style}
+#app.anim{animation:fi .22s ease-out}#app.lv{opacity:.35;transition:opacity .12s}@keyframes fi{from{opacity:.35}}
 #app.anim>*:nth-child(2){animation-delay:.06s}#app.anim>*:nth-child(3){animation-delay:.12s}#app.anim>*:nth-child(4){animation-delay:.18s}#app.anim>*:nth-child(5){animation-delay:.24s}
 
 @keyframes bob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
@@ -144,7 +144,6 @@ nav button.on span{animation:hop .45s}
 @font-face{font-family:Nunito;src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 h1{letter-spacing:-.02em}.big{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.card{box-shadow:var(--sh),0 18px 30px -18px rgba(43,33,24,.4)}
 .card.a{position:relative;background-image:linear-gradient(135deg,#ffffff66 0,#fff0 52%),radial-gradient(circle at 92% 8%,#ffffff77 0,#fff0 42%)}
 .spk{position:absolute;right:16px;top:16px;width:84px;height:30px}.rng{position:absolute;right:16px;top:14px;width:54px;height:54px}
 .btn:not(.fab),.chip,.gb,.pad button,.gear{position:relative;overflow:hidden}.bc{position:relative;overflow:hidden}
@@ -215,7 +214,7 @@ nav button{position:relative;z-index:1}nav button span{line-height:0;margin-bott
 /* ---- teks & layout mobile ---- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto}
 body{overscroll-behavior-y:none;line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,.wk,.wb,.empty{text-wrap:balance}.mu,.it>.b,.wt,.bb,.empty{text-wrap:pretty}
+h1,h2,.wk,.wb,.empty{text-wrap:balance}
 button,.chip,nav,.bc{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .btn{min-height:44px}.btn.s{min-height:36px;padding:6px 12px}.fab{min-height:0}
 .chip{min-height:36px;display:inline-flex;align-items:center;justify-content:center}
@@ -274,18 +273,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:borde
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.mgrid small{color:var(--mu);font-weight:800}.mgrid i{display:block}
 .mc{aspect-ratio:1;border:2px solid var(--bd);border-radius:10px;background:var(--card);font-weight:800;font-size:12px;padding:0;min-height:0;color:var(--ink)}.mc.f{color:#2b2118}.mc.td{outline:3px solid var(--a)}
 /* ---- tampilan modern & interaktif ---- */
-@property --a{syntax:'<color>';inherits:true;initial-value:#ffd84d}
-body::after{content:"";position:fixed;left:-15vmax;top:-15vmax;width:130vmax;height:130vmax;pointer-events:none;z-index:-1;background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--a) 24%,transparent) 0,transparent 30%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--a) 18%,transparent) 0,transparent 28%),radial-gradient(circle at 62% 18%,#8cc8ff26 0,transparent 24%);animation:aur 28s ease-in-out infinite alternate;will-change:transform}
-@keyframes aur{to{transform:translate3d(6vmax,4vmax,0)}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 18% 12%,#ffd84d26 0,transparent 34%),radial-gradient(circle at 85% 78%,#8cc8ff22 0,transparent 32%)}
 .nofx body::after{display:none}.nofx .tilt{transform:none!important}.nofx .msv .look{transform:none!important}
 .tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;position:relative}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff55,transparent 55%);opacity:var(--go,0);transition:opacity .35s}
 .msv .look{transition:transform .15s ease-out}
 .btn,.chip,.gear,.gb{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}.chip:active,.gear:active{transform:scale(.93)}
-.btn:not(.g):not(.fab){box-shadow:var(--sh),0 0 22px -6px var(--a)}.btn:not(.g):not(.fab):active{box-shadow:1px 1px 0 var(--shc)}
-.chip.on{box-shadow:2px 2px 0 var(--shc),0 0 18px -5px var(--a)}.ind{box-shadow:0 0 22px -4px var(--a)}
-.fab{box-shadow:0 4px 0 var(--shc),0 0 28px -4px var(--a)!important}
-#app.dr>*{animation:slr .42s cubic-bezier(.2,.9,.3,1) both!important}#app.dl>*{animation:sll .42s cubic-bezier(.2,.9,.3,1) both!important}
+.chip.on{box-shadow:2px 2px 0 var(--shc)}
+.fab{box-shadow:0 4px 0 var(--shc)!important}
+#app.dr{animation:slr .3s cubic-bezier(.2,.9,.3,1)}#app.dl{animation:sll .3s cubic-bezier(.2,.9,.3,1)}
 @keyframes slr{from{opacity:0;transform:translateX(46px)}}@keyframes sll{from{opacity:0;transform:translateX(-46px)}}
 /* ---- intro v4: interaktif ---- */
 .ist{position:absolute;inset:0;display:flex}
@@ -447,7 +443,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,id=b.dataset.id,v=b.dataset.v;
   if(a==='ttk'||a==='trt')return;
   if(a[0]==='z')return zAct(a,b);
-  if(a==='tab'){tab=v;VT.open=false;render(1);scrollTo(0,0);return}
+  if(a==='tab'){if(v===tab)return;tab=v;VT.open=false;paintNav();const ap=$('#app');ap.classList.add('lv');requestAnimationFrame(()=>setTimeout(()=>{render(1);ap.classList.remove('lv');scrollTo(0,0)},0));return}
   if(a==='sub'){sub=v;render();return}
   if(a==='hsub'){hsub=v;VT.open=false;render();return}
   if(a==='dchip'){b.classList.toggle('on');return}
@@ -1246,7 +1242,7 @@ function tjLog(){const n=new Date();JM=JM||{y:n.getFullYear(),m:n.getMonth()};co
 const applyFx=()=>document.documentElement.classList.toggle('nofx',S.fx===false),fxOff=()=>document.documentElement.classList.contains('nofx');
 let _er=0,TL=null,SW=null;
 const look=e=>{if(_er||fxOff())return;_er=requestAnimationFrame(()=>{_er=0;const x=(e.clientX/innerWidth*2-1)*6,y=(e.clientY/innerHeight*2-1)*4;document.querySelectorAll('.msv .look').forEach(g=>{g.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'})})};
-document.addEventListener('pointermove',look,{passive:true});document.addEventListener('pointerdown',look,{passive:true});
+document.addEventListener('pointermove',look,{passive:true});
 document.addEventListener('pointerdown',e=>{if(fxOff())return;const c=e.target.closest&&e.target.closest('.card.a,.card.bc');if(!c||e.target.closest('button,input,select,textarea'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.setProperty('--ry',((x-.5)*10).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*8).toFixed(1)+'deg');c.style.setProperty('--gx',(x*100).toFixed(0)+'%');c.style.setProperty('--gy',(y*100).toFixed(0)+'%');c.style.setProperty('--go',1);TL=c},{passive:true});
 const tiltEnd=()=>{if(TL){TL.style.setProperty('--rx','0deg');TL.style.setProperty('--ry','0deg');TL.style.setProperty('--go',0);TL=null}};
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,tiltEnd,true));
